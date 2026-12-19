@@ -1,7 +1,7 @@
 library IEEE;
 use ieee.std_logic_1164.all;
 
--- Αντιστροφή bits, για την αφαίρεση --
+-- Inverting bits, for the subtraction --
 entity inverter is
     port(in1: in std_logic;
           out1: out std_logic);

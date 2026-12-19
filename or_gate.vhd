@@ -1,7 +1,7 @@
 library IEEE;
 use ieee.std_logic_1164.all;
 
--- Πύλη or --
+-- Or gate --
 entity or_gate is
     port(    in1: in std_logic;
             in2: in std_logic;

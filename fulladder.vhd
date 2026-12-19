@@ -1,7 +1,7 @@
 library IEEE;
 use ieee.std_logic_1164.all;
 
--- Πλήρης αθροιστής (3,2) --
+-- Full adder (3,2) --
 entity fulladder is 
     port(in1, in2, cin: in std_logic;
           sum, cout: out std_logic);

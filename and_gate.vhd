@@ -1,7 +1,7 @@
 library IEEE;
 use ieee.std_logic_1164.all;
 
--- Πύλη and --
+-- And gate --
 entity and_gate is 
     port (in1: in std_logic;
             in2: in std_logic; 

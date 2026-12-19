@@ -1,7 +1,7 @@
 library IEEE;
 use ieee.std_logic_1164.all;
 
--- Πολυπλέκτης 4 σε 1 --
+-- 4 to 1 multiplexer --
 entity mul4in1 is
     port(and_gate, or_gate, sum, xor_gate: in std_logic;
           op: in std_logic_vector(1 downto 0);
@@ -10,7 +10,7 @@ end mul4in1;
 
 architecture behavioral of mul4in1 is
 begin
-    with op select -- Επιλογή ανάλογα με το bit επιλογής (operation bit) -- 
+    with op select -- Choosing depending on the selection bit (operation bit) -- 
         result <= and_gate when "00",
                   or_gate when "01",
                   sum when "10",

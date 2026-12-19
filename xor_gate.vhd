@@ -1,7 +1,7 @@
 library IEEE;
 use ieee.std_logic_1164.all;
 
--- Πύλη xor --
+-- Xor gate --
 entity xor_gate is
     port(in1: in std_logic;
           in2: in std_logic;

@@ -1,7 +1,7 @@
 library IEEE;
 use ieee.std_logic_1164.all;
 
--- Πολυπλέκτης 2 σε 1 --
+-- 2 to 1 multiplexer --
 entity mul2in1 is 
     port(in1: in std_logic;
           in2: in std_logic;

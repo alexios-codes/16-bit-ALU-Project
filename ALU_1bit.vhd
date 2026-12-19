@@ -2,15 +2,15 @@ library IEEE;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
--- ALU ενός bit --
+-- One bit ALU --
 entity alu_1bit is
     port(a, b, ainvert, binvert, alu_cin: in std_logic;
           alu_op: in std_logic_vector(1 downto 0);
-          alu_cout, alu_result: out std_logic);
+          alu_cout, finalresult: out std_logic);
 end alu_1bit;
 
 architecture structural of alu_1bit is
--- Components --
+-- Components that implement the one bit alu --
 component and_gate is
     port(in1, in2: in std_logic;
           out1: out std_logic);
@@ -47,25 +47,56 @@ component mul4in1 is
           result: out std_logic);
 end component;
 
--- Σήματα --
-signal Sa: std_logic;
-signal Sb: std_logic;
-signal Sainvert: std_logic;
-signal Sbinvert: std_logic;
-signal Sand: std_logic;
-signal Sor: std_logic;
-signal Sfulladder: std_logic;
-signal Sxor: std_logic;
+-- Signals --
+signal S_a: std_logic;
+signal S_b: std_logic;
+signal S_ainvert: std_logic;
+signal S_binvert: std_logic;
+signal S_and: std_logic;
+signal S_or: std_logic;
+signal S_fulladder: std_logic;
+signal S_xor: std_logic;
 
--- Port mapping --
+-- Port mapping, matching inputs/outputs to signals --
 begin
-    U0: inverter port map(in1 => a, out1 => Sainvert);
-    U1: inverter port map(in1 => b, out1 => Sbinvert);
-    U2: mul2in1 port map(in1 => a, in2 => Sainvert, op => ainvert, out1 => Sa);
-    U3: mul2in1 port map(in1 => b, in2 => Sbinvert, op => binvert, out1 => Sb);
-    U4: and_gate port map(in1 => Sa, in2 => Sb, out1 => Sand);
-    U5: or_gate port map(in1 => Sa, in2 => Sb, out1 => Sor);
-    U6: fulladder port map(in1 => Sa, in2 => Sb, cin => alu_cin, cout => alu_cout, sum => Sfulladder);
-    U7: xor_gate port map(in1 => Sa, in2 => Sb, out1 => Sxor);
-    U8: mul4in1 port map(and_gate => Sand, or_gate => Sor, sum => Sfulladder, xor_gate => Sxor, op => alu_op, result => alu_result); 
+    U0: inverter port map(in1 => a, 
+								  out1 => S_ainvert);
+								  
+    U1: inverter port map(in1 => b, 
+								  out1 => S_binvert);
+								  
+    U2: mul2in1 port map(in1 => a, 
+								 in2 => S_ainvert, 
+								 op => ainvert, 
+								 out1 => S_a);
+								 
+    U3: mul2in1 port map(in1 => b, 
+								 in2 => S_binvert, 
+								 op => binvert, 
+								 out1 => S_b);
+								 
+    U4: and_gate port map(in1 => S_a, 
+	                       in2 => S_b, 
+								  out1 => S_and);
+								  
+    U5: or_gate port map(in1 => S_a, 
+								 in2 => S_b, 
+								 out1 => S_or);
+								 
+    U6: fulladder port map(in1 => S_a, 
+									in2 => S_b, 
+									cin => alu_cin, 
+									cout => alu_cout, 
+									sum => S_fulladder);
+									
+    U7: xor_gate port map(in1 => S_a, 
+								  in2 => S_b, 
+								  out1 => S_xor);
+								  
+    U8: mul4in1 port map(and_gate => S_and, 
+							    or_gate => S_or, 
+								 sum => S_fulladder, 
+								 xor_gate => S_xor, 
+								 op => alu_op, 
+								 result => finalresult); 
 end structural;
