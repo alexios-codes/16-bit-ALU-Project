@@ -1,0 +1,13 @@
+library IEEE;
+use ieee.std_logic_1164.all;
+
+-- 2 to 1 multiplexer --
+entity mul2in1 is 
+    port(in1, in2, op: in std_logic;
+         out1: out std_logic);
+end mul2in1;
+
+architecture behavioral of mul2in1 is
+begin
+    out1 <= in1 when op ='0' else in2;
+end behavioral;
